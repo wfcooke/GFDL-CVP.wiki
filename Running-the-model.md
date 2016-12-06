@@ -1,11 +1,14 @@
 #### Running the model
 
-`set platform={intel|gnu|pgi}`
-
-`set target={debug|repro-openmp|prod-openmp}`
-
+#### Get an interactive session
 
 <pre>
+msub -m n -I -X -q urgent -l walltime=1:00:00,size=8
+
+set platform={intel|gnu|pgi}
+
+set target={debug|repro-openmp|prod-openmp}
+
 cd GFDL-CVP/LOAR2_config
 mkdir RESTART
 source ../build/env/$platform
