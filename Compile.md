@@ -1,3 +1,5 @@
+#### Create a build directory and set up some variables.
+
 `set platform={intel|gnu|pgi}`
 
 `set target={debug|repro-openmp|prod-openmp}`
@@ -41,14 +43,14 @@ foreach foo ( `find ../../src/land_lad2 -type f -name \*.F90` )
 end
 </pre>
 
-
+#### Compile the code
 `rm -f path_names ; ../../src/mkmf/bin/list_paths land_lad2/* ../../src/MOM6/{config_src/dynamic_symmetric,config_src/coupled_driver,src/*,src/*/*}/ ../../src/{shared/*,SIS2/*,ice_param/*,icebergs/*,coupler/*} ../../src/{atmos_drivers/coupled/*,atmos_param_am3/*,atmos_shared/*,atmos_cubed_sphere/{model/*,model_nh_null/*,tools/*,driver/coupled/*}} ;
 ../../src/mkmf/bin/mkmf -t ../../src/mkmf/templates/ncrc-$platform.mk -p MOM6 -c "-Duse_libMPI -Duse_netCDF -DSPMD -DLAND_BND_TRACERS -Duse_AM3_physics" path_names `
 
 Pick one of the following
 
-`(cd build/LOAR2.$platform.symmetric.debug/;  source ../env/$platform ; make NETCDF=4 DEBUG=1 -j)`
+`source ../env/$platform ; make NETCDF=4 DEBUG=1 -j`
 
-`(cd build/LOAR2.$platform.symmetric.repro-openmp/;  source ../env/$platform ; make NETCDF=4 REPRO=1 OPENMP=1 -j)`
+`source ../env/$platform ; make NETCDF=4 REPRO=1 OPENMP=1 -j`
 
-`(cd build/LOAR2.$platform.symmetric.repro-openmp/;  source ../env/$platform ; make NETCDF=4 PROD=1 OPENMP=1 -j)`
+`source ../env/$platform ; make NETCDF=4 PROD=1 OPENMP=1 -j`
