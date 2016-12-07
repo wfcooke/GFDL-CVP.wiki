@@ -13,7 +13,7 @@
 <pre>
 mkdir land_lad2
 
-set GIT_VERS_STR=`../../src/mkmf/bin/git-version-string ../../src/land_lad2/land_model.F90
+set GIT_VERS_STR=`../../src/mkmf/bin/git-version-string ../../src/land_lad2/land_model.F90`
 
 ../../src/mkmf/bin/list_paths -o land_lad2/pathnames_land_lad2 ../../src/land_lad2 
 
