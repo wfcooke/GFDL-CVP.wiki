@@ -54,8 +54,8 @@ rm -f path_names ;
 
 Pick one of the following
 
-`source ../env/$platform ; make NETCDF=4 DEBUG=1 -j`
+`source ../env/$platform ; make NETCDF=3 DEBUG=1 -j`
 
-`source ../env/$platform ; make NETCDF=4 REPRO=1 OPENMP=1 -j`
+`source ../env/$platform ; make NETCDF=3 REPRO=1 OPENMP=1 -j`
 
-`source ../env/$platform ; make NETCDF=4 PROD=1 OPENMP=1 -j`
+`source ../env/$platform ; make NETCDF=3 PROD=1 OPENMP=1 -j`
