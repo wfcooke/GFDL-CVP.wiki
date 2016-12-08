@@ -16,8 +16,9 @@ mkdir land_lad2
 set GIT_VERS_STR=`../../src/mkmf/bin/git-version-string ../../src/land_lad2/land_model.F90`
 
 ../../src/mkmf/bin/list_paths -o land_lad2/pathnames_land_lad2 ../../src/land_lad2 
-
-sed -e 's/<TAB>/\t/' > land_lad2/Makefile-cpp << EOF
+</pre>
+`sed -e 's/<TAB>/\t/' > land_lad2/Makefile-cpp << EOF`
+<pre>
 CPPDEFS = -DINTERNAL_FILE_NML -g -Dintel14_bug -D_FILE_VERSION="$GIT_VERS_STR"
 FRETARGET = $target
 
@@ -32,8 +33,9 @@ endif
 vpath %.F90 \$(shell find ../../src/land_lad2 -type d)
 
 land_lad2/%.f90: %.F90
-<TAB>cpp \${CPPDEFS} -C -v -I ../../src/shared/include -o \$@ \$<
-
+</pre>
+`<TAB>cpp \${CPPDEFS} -C -v -I ../../src/shared/include -o \$@ \$<`
+<pre>
 EOF
 
 foreach foo ( `find ../../src/land_lad2 -type f -name \*.F90` )
