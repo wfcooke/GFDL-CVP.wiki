@@ -51,7 +51,7 @@ rm -f path_names ;
 
 ../../src/mkmf/bin/list_paths land_lad2/* ../../src/MOM6/{config_src/dynamic_symmetric,config_src/coupled_driver,src/*,src/*/*}/ ../../src/{shared/*,SIS2/*,ice_param/*,icebergs/*,coupler/*} ../../src/{atmos_drivers/coupled/*,atmos_param_am3/*,atmos_shared/*,atmos_cubed_sphere/{model/*,model_nh_null/*,tools/*,driver/coupled/*}}
 
-../../src/mkmf/bin/mkmf -t ../../src/mkmf/templates/ncrc-$platform.mk -p MOM6 -c "-Duse_libMPI -Duse_netCDF -DSPMD -DLAND_BND_TRACERS -Duse_AM3_physics" path_names 
+../../src/mkmf/bin/mkmf -t ../../src/mkmf/templates/ncrc-$platform.mk -p MOM6 -c "-DINTERNAL_FILE_NML -g -traceback -DSPMD -Duse_libMPI -Duse_netCDF -DMAX_FIELDS_=100 -Duse_AM3_physics -DLAND_BND_TRACERS -DUSE_OCEAN_BGC -Duse_shared_pointers -DENABLE_ODA" path_names 
 </pre>
 
 Pick one of the following
