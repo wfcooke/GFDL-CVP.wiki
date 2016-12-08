@@ -3,7 +3,7 @@
 #### Get an interactive session
 
 <pre>
-msub -m n -I -X -q urgent -l walltime=1:00:00,size=8
+msub -m n -I -X -q urgent -l walltime=1:00:00,size=7
 
 set platform={intel|gnu|pgi}
 
