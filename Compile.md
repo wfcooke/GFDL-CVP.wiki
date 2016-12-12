@@ -46,6 +46,9 @@ end
 </pre>
 
 #### Compile the code
+
+Use the non-symmetric setup for MOM6.
+
 <pre>
 rm -f path_names ; 
 
