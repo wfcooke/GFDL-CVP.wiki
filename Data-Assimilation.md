@@ -12,5 +12,10 @@ Figure A: A coupled configuration with a single member running concurrently in t
 
 Figure B: A two member ensemble running concurrently. In this case, the surface flux exchange is calculated on the respective member PE list (modelA fluxes are calculated on OPE0-3+APE0-1 and modelB fluxes on OPE4-7+APE2-3) in the case where the members  are running independently.
 
+Ensemble data assimilation (EDA) requires state vector information for each member be collected on a common PE set.  
 
+![Ensembles with communication](https://drive.google.com/open?id=16506FlrBf0_zAhm2o0YczltzO5o_7wjLcRdEuosTOq4) 
   
+Figure C: In this case, members 1 and 2 remain on their original PEs but these formerly distinct PE lists are combined. This allows for the construction of an ensemble state vector for each model component.
+
+ 
