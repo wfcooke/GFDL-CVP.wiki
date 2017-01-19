@@ -1,16 +1,16 @@
 # Data Assimilation Requirements 
 
-GFDL-CVP configurations will be used to test and develop data assimilation software. The initial design will follow the coupled ensemble framework in use at @NOAA-GFDL using MOM4/SIS/AM2/LM2 code.  
+GFDL-CVP configurations will be used to test and develop data assimilation software. The requirements are to meet or exceed the capability of the existing coupled ensemble framework in use at @NOAA-GFDL based on MOM4/SIS/AM2/LM2 code within the newer codebase with MOM6/SIS2/AM4/LM4.
 
 In the ensemble framework, multiple members are concurrently executed on distinct processing elements (PEs).  In GFDL models using the FMS infrastructure, concurrent execution of the model components (Atmosphere, Land, Sea-Ice and Ocean) may be carried out on distinct or common PEs (concurrent vs serial coupling).   
 
-![A single coupled ensemble member](https://drive.google.com/open?id=1yUt18ep9K1BmJCx2SrJHqYOLTSenip3Z_xkVIt0s7E8)
+![A single coupled ensemble member](ftp://ftp.gfdl.noaa.gov/pub/mjh/DA_requirements/CpldModelSchematic.png)
 
 Figure A: A coupled configuration with a single member running concurrently in the atmospheric and ocean components. Flux exchange is done on the global PE set (OPE+APE). This involves a broadcast of information from the limited PEs to the global list, followed by computation of fluxes and then a reverse broadcast back to the component list
 
 ![Multiple coupled ensemble members](https://drive.google.com/open?id=1VyqkXrh_pEjCzy5dKgLUhiqC0QyiP9FT_5PNm2QdvGw)  
 
-Figure B: A two member ensemble running concurrently. In this case, the surface flux exchange is calculated on the respective member PE list (modelA fluxes are calculated on OPE0-3+APE0-1 and modelB fluxes on OPE4-7+APE2-3) in the case where the members  are running independently.
+Figure B: A two member ensemble running concurrently. In this case, the surface flux exchange is calculated on the respective member PE list (model-A fluxes are calculated on OPE0-3+APE0-1 and model-B fluxes on OPE4-7+APE2-3) in the case where the members  are running independently.
 
 Ensemble data assimilation (EDA) requires state vector information for each member be collected on a common PE set.  
 
