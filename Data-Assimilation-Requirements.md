@@ -4,7 +4,7 @@ GFDL-CVP configurations will be used to test and develop data assimilation softw
 
 In the ensemble framework, multiple members are concurrently executed on distinct processing elements (PEs).  In GFDL models using the FMS infrastructure, concurrent execution of the model components (Atmosphere, Land, Sea-Ice and Ocean) may be carried out on distinct or common PEs (concurrent vs serial coupling).   
 
-[A single coupled ensemble member](https://drive.google.com/open?id=1yUt18ep9K1BmJCx2SrJHqYOLTSenip3Z_xkVIt0s7E8)
+[A single coupled ensemble member](https://docs.google.com/a/noaa.gov/drawings/d/1yUt18ep9K1BmJCx2SrJHqYOLTSenip3Z_xkVIt0s7E8/pub?w=480&h=360)
 
 Figure A: A coupled configuration with a single member running concurrently in the atmospheric and ocean components. Flux exchange is done on the global PE set (OPE+APE). This involves a broadcast of information from the limited PEs to the global list, followed by computation of fluxes and then a reverse broadcast back to the component list
 
